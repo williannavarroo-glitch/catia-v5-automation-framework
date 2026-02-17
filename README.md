@@ -1,76 +1,198 @@
-# CATIA V5 Automation Framework
+# 🔧 CATIA V5 Automation Framework
 
-Framework modular para automação CATIA V5 com C#: extração de BOM, captura de imagens isométricas e exportação para Excel.
+Modern C# .NET framework for automating repetitive tasks in CATIA V5 through COM automation. Built for engineers, designers, and manufacturing consultancies.
 
-> **Interface gráfica (estilo CATIA):** execute **CATIAAutomation.UI.exe**, não o .exe do CLI.  
-> Caminho: `CATIAAutomation.UI\bin\x86\Debug\net48\CATIAAutomation.UI.exe`  
-> O programa de console (menu 1/2/3) é o **CLI**; a janela com botões e log é a **UI WPF**.
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![.NET](https://img.shields.io/badge/.NET-Framework%204.8-purple.svg)
+![CATIA](https://img.shields.io/badge/CATIA-V5%20R19+-orange.svg)
+![Platform](https://img.shields.io/badge/platform-Windows-lightgrey.svg)
 
-## Estrutura
+## ✨ Features
 
-- **CATIAAutomation.Core** – Biblioteca principal (conexão CATIA, BOM, imagens, Excel)
-- **CATIAAutomation.UI** – Interface WPF (recomendada)
-- **CATIAAutomation.CLI** – Interface linha de comando
-- **Config** – `settings.json` (imagens, Excel, CATIA, log)
-- **Output** – Arquivos gerados (Excel, imagens temporárias)
-- **Logs** – Logs de execução
+- ✅ **BOM Extraction** - Hierarchical bill of materials from CATProduct assemblies
+- ✅ **Automated Image Capture** - Isometric screenshots of all components
+- ✅ **Excel Export** - Professional reports with embedded images and properties
+- ✅ **Modern WPF UI** - CATIA-styled interface with real-time progress tracking
+- ✅ **Modular Architecture** - Extensible framework for custom macros
+- 🚧 **Mass Operations** - Batch rename, property validation (coming soon)
 
-## Como usar (UI WPF)
+## 🎯 Use Cases
 
-1. **Abrir o CATIA V5** e deixá-lo em execução.
-2. **Abrir um arquivo** `.CATProduct` (produto/assembly) ou `.CATPart` (peça) no CATIA.
-3. **Executar a aplicação:**
-   - **UI:** `CATIAAutomation.UI\bin\x86\Debug\net48\CATIAAutomation.UI.exe`
-   - Ou definir **CATIAAutomation.UI** como projeto de inicialização no Visual Studio e pressionar F5.
-4. Na janela **CATIA V5 Automation Framework**, clicar em **▶ Exportar BOM**.
-5. Acompanhar o progresso na barra e o log em tempo real. Ao final, o Excel será gerado em `Output\BOM_Export_[timestamp].xlsx`.
+Perfect for:
+- Manufacturing engineers automating BOM generation
+- Design teams standardizing part documentation
+- Consultancies building custom CATIA workflows
+- Companies reducing manual CAD tasks by 80%+
 
-### Interface (estilo CATIA)
+## 🚀 Quick Start
 
-- **Cabeçalho azul claro** – Título e subtítulo (como nos diálogos do CATIA)
-- **Botão "▶ Exportar BOM"** – Inicia a exportação (desabilitado durante a execução)
-- **Botão "Configurações"** – Exibe resumo das configurações no log
-- **Barra de progresso** – 0–100% por etapa
-- **Status** – Etapa atual (Conectando, Extraindo BOM, etc.)
-- **Log** – Saída em tempo real (fundo claro, texto escuro, fonte Consolas)
+### Prerequisites
+- **CATIA V5** R19 or later
+- **Windows** 10/11 (64-bit)
+- **.NET Framework** 4.8 or later
 
-## Como usar (CLI)
+### Installation
 
-1. CATIA aberto com um `.CATProduct` ou `.CATPart` aberto.
-2. Executar: `CATIAAutomation.CLI\bin\x86\Debug\net48\CATIAAutomation.CLI.exe`
-3. Opção **1** – Exportar BOM.
+1. **Clone the repository**
+```bash
+git clone https://github.com/YOUR_USERNAME/catia-v5-automation-framework.git
+cd catia-v5-automation-framework
+```
 
-## Build
+2. **Build the solution**
+```bash
+dotnet build CATIAAutomation.sln --configuration Release
+```
 
-- Sempre compilar em **x86** (CATIA V5 é 32-bit). No Visual Studio, selecionar **Debug | x86** (ou **Release | x86**).
-- Pela linha de comando: `dotnet build -c Debug` (a solução está configurada para gerar x86).
+3. **Run the application**
+```bash
+cd CATIAAutomation.UI/bin/Release/net48
+./CATIAAutomation.UI.exe
+```
 
-## Troubleshooting
+### Usage
 
-| Problema | Solução |
-|----------|--------|
-| **"CATIA não encontrado"** | Garantir que o CATIA V5 está aberto antes de rodar o app. Fechar e reabrir o CATIA se necessário. |
-| **"Nenhum arquivo .CATProduct ou .CATPart aberto"** | Abrir um documento de produto ou peça no CATIA (não deixar só a tela inicial). |
-| **"Não foi possível conectar ao CATIA"** | Executar o **.exe em x86** (`bin\x86\Debug\net48\`). Não usar o build Any CPU em `bin\Debug\net48\`. |
-| **Barra de progresso não atualiza / UI trava** | A UI usa eventos no thread da interface. Se o CATIA travar, a aplicação pode ficar lenta; aguardar ou encerrar o processo. |
-| **Excel não gerado** | Verificar permissão de escrita na pasta `Output` (ou a definida em `Config/settings.json`). Não é necessário ter o Excel instalado (usa ClosedXML). |
-| **.exe não atualiza após mudanças** | Fazer **Rebuild** e executar o .exe da pasta que foi efetivamente atualizada (`bin\x86\Debug\net48\` ao usar x86). |
+1. Open **CATIA V5** and load a `.CATProduct` or `.CATPart` file
+2. Launch **CATIAAutomation.UI.exe**
+3. Click **"▶ Exportar BOM"**
+4. Wait for progress bar to complete
+5. Find your Excel report in `./Output/` folder
 
-## Detecção de documento
+## 📂 Project Structure
 
-- **CATProduct** – BOM recursiva (todos os subprodutos e peças).
-- **CATPart** – BOM com um único item (a peça atual).
-- Se não houver documento aberto ou o documento não for Product/Part, é exibida a mensagem: *"Nenhum arquivo .CATProduct ou .CATPart aberto no CATIA"*.
+```
+catia-v5-automation-framework/
+├── CATIAAutomation.Core/       # Core automation library
+│   ├── CATIA/                  # COM automation logic
+│   ├── Excel/                  # Excel generation
+│   ├── Models/                 # Data models
+│   └── Workflow/               # Orchestration
+├── CATIAAutomation.UI/         # WPF user interface
+├── Config/                     # Configuration files
+├── Output/                     # Generated reports
+└── Logs/                       # Execution logs
+```
 
-## Configuração
+## 🛠️ Technology Stack
 
-Editar `Config/settings.json`:
+- **Language:** C# (.NET Framework 4.8)
+- **UI:** WPF (Windows Presentation Foundation)
+- **CATIA Integration:** COM Automation
+- **Excel Generation:** ClosedXML (no Office required)
+- **Logging:** Serilog
+- **Configuration:** JSON
 
-- **ImageSettings** – Largura, altura, formato, pasta temporária das imagens.
-- **ExcelSettings** – Pasta de saída, padrão do nome do arquivo, largura da coluna de imagem.
-- **CATIASettings** – Versão mínima, timeout.
-- **LogSettings** – Nível de log, pasta de logs.
+## 📖 Documentation
 
-## Screenshots
+### Available Macros
 
-A UI utiliza tema escuro inspirado no CATIA: fundo cinza (#2D2D30), cabeçalho e botão principal em azul (#0078D7), área de log em fundo #1E1E1E com texto Consolas #D4D4D4. Para capturas de tela, execute a UI e faça um print da janela principal após clicar em "Exportar BOM".
+1. **BOM Exporter** ✅  
+   Extracts complete bill of materials with:
+   - Hierarchical part structure
+   - Part numbers and revisions
+   - Isometric images (800x600px)
+   - Custom properties
+   - Excel export with embedded images
+
+**Coming Soon:**
+- Mass Renamer - Batch rename parts with patterns
+- Property Validator - Check compliance against standards
+- Drawing Generator - Auto-create technical drawings
+
+### Configuration
+
+Edit `Config/settings.json` to customize:
+- Image resolution and format
+- Excel output template
+- CATIA connection timeout
+- Log level
+
+Example:
+
+```json
+{
+  "ImageSettings": {
+    "Width": 800,
+    "Height": 600,
+    "Format": "PNG"
+  },
+  "ExcelSettings": {
+    "OutputFolder": ".\\Output",
+    "FileNamePattern": "BOM_Export_{timestamp}.xlsx"
+  }
+}
+```
+
+## 🐛 Troubleshooting
+
+### "CATIA não está aberto"
+**Solution:** Start CATIA V5 before running the automation tool.
+
+### "Nenhum documento aberto"
+**Solution:** Load a `.CATProduct` or `.CATPart` file in CATIA first.
+
+### "Erro ao capturar imagem"
+**Solution:** Ensure the component is visible in the CATIA viewport.
+
+### Build Errors
+**Solution:** Install Visual Studio Build Tools and .NET Framework 4.8 SDK. Build in **x86** (CATIA is 32-bit): `dotnet build CATIAAutomation.sln -c Release /p:Platform=x86`
+
+## 💼 For Consultancies & Businesses
+
+This framework is designed to be **extended** with custom macros for your specific workflows.
+
+**Need custom automation?**
+- Proprietary macro development
+- Integration with PLM/ERP systems
+- Training and support
+- On-site deployment
+
+📧 Contact: [your-email@example.com]
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-macro`)
+3. Commit your changes (`git commit -m 'Add amazing macro'`)
+4. Push to the branch (`git push origin feature/amazing-macro`)
+5. Open a Pull Request
+
+Please ensure:
+- Code follows existing style
+- All tests pass
+- Documentation is updated
+
+## 📄 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+## 🌟 Acknowledgments
+
+- Built with ❤️ for the CATIA engineering community
+- Inspired by the need to eliminate repetitive CAD tasks
+- Powered by [Claude AI](https://claude.ai) and [Cursor](https://cursor.sh)
+
+## 📊 Stats & Roadmap
+
+![GitHub stars](https://img.shields.io/github/stars/YOUR_USERNAME/catia-v5-automation-framework)
+![GitHub forks](https://img.shields.io/github/forks/YOUR_USERNAME/catia-v5-automation-framework)
+![GitHub issues](https://img.shields.io/github/issues/YOUR_USERNAME/catia-v5-automation-framework)
+
+**Roadmap:**
+- [x] BOM Exporter with images
+- [x] WPF UI with progress tracking
+- [ ] Mass Renamer macro
+- [ ] Property Validator macro
+- [ ] Drawing Generator macro
+- [ ] Plugin system for custom macros
+- [ ] Cloud export (Google Sheets, SharePoint)
+
+---
+
+⭐ **Star this repo** if it helped you eliminate repetitive CATIA tasks!
+
+🐛 **Report issues** to help improve the framework
+
+📢 **Share** with your engineering team

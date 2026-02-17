@@ -1,11 +1,33 @@
-﻿.vs/
+## Visual Studio
+.vs/
 *.user
 *.suo
+*.userosscache
+
+## Build results
 [Dd]ebug/
 [Rr]elease/
 [Bb]in/
 [Oo]bj/
+x64/
+x86/
+
+## NuGet
 packages/
+*.nupkg
+
+## CATIA Automation specific
 Logs/
 Output/
 *.log
+
+## Temporary files
+*.tmp
+*.bak
+*~
+
+## CATIA files (if any test files)
+*.CATProduct
+*.CATPart
+*.CATDrawing
+*.CATProcess
