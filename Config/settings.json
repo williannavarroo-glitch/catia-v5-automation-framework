@@ -1,0 +1,21 @@
+﻿{
+  "ImageSettings": {
+    "Width": 800,
+    "Height": 600,
+    "Format": "PNG",
+    "TempFolder": ".\\Output\\Temp"
+  },
+  "ExcelSettings": {
+    "OutputFolder": ".\\Output",
+    "FileNamePattern": "BOM_Export_{timestamp}.xlsx",
+    "ImageColumnWidth": 30
+  },
+  "CATIASettings": {
+    "MinimumVersion": "V5R19",
+    "TimeoutSeconds": 30
+  },
+  "LogSettings": {
+    "LogLevel": "Information",
+    "LogFolder": ".\\Logs"
+  }
+}

@@ -1,0 +1,11 @@
+﻿.vs/
+*.user
+*.suo
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+packages/
+Logs/
+Output/
+*.log

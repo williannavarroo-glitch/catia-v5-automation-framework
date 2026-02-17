@@ -1,0 +1,13 @@
+<Application x:Class="CATIAAutomation.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="CatiaBlue" Color="#0078D7"/>
+        <SolidColorBrush x:Key="CatiaBlueHover" Color="#005A9E"/>
+        <SolidColorBrush x:Key="BackgroundDark" Color="#2D2D30"/>
+        <SolidColorBrush x:Key="LogBackground" Color="#1E1E1E"/>
+        <SolidColorBrush x:Key="TextLight" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="LogForeground" Color="#D4D4D4"/>
+    </Application.Resources>
+</Application>

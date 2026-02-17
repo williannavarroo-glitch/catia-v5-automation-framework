@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <RootNamespace>CATIAAutomation.UI</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon />
+    <AssemblyName>CATIAAutomation.UI</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CATIAAutomation.Core\CATIAAutomation.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Config\settings.json">
+      <Link>Config\settings.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

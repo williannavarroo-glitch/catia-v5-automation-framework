@@ -1,0 +1,108 @@
+<Window x:Class="CATIAAutomation.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BOM Export - CATIA V5 Automation"
+        Height="520" Width="620"
+        MinHeight="450" MinWidth="500"
+        Background="#F0F0F0"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResizeWithGrip">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título estilo CATIA (barra azul clara como nos diálogos) -->
+        <Border Grid.Row="0" Background="#4A9EFF" Padding="14,10" BorderBrush="#3A8EE6" BorderThickness="0,0,0,1">
+            <StackPanel>
+                <TextBlock Text="CATIA V5 Automation Framework" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                <TextBlock Text="BOM Export com Imagens" FontSize="11" Foreground="#E8F4FF" Margin="0,2,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Área de comandos (fundo cinza claro como CATIA) -->
+        <Border Grid.Row="1" Background="#E8E8E8" Padding="12,10" BorderBrush="#D0D0D0" BorderThickness="0,1,0,1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button x:Name="BtnExportBOM" Content="▶  Exportar BOM" Width="150" Height="36"
+                        Background="#4A9EFF" Foreground="White" FontSize="12" FontWeight="SemiBold"
+                        BorderThickness="1" BorderBrush="#3A8EE6" Cursor="Hand"
+                        Click="BtnExportBOM_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                               BorderThickness="{TemplateBinding BorderThickness}" Padding="12,6">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#3A8EE6"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Background" Value="#B0B0B0"/>
+                                    <Setter Property="Foreground" Value="#606060"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button x:Name="BtnConfig" Content="Configurações" Width="100" Height="36" Margin="8,0,0,0"
+                        Background="#E0E0E0" Foreground="#333333" BorderThickness="1" BorderBrush="#C0C0C0" Cursor="Hand"
+                        Click="BtnConfig_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                               BorderThickness="{TemplateBinding BorderThickness}" Padding="12,6">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#D0D0D0"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Status + Barra de progresso -->
+        <Border Grid.Row="2" Background="#F5F5F5" Padding="12,8" Margin="0,0,0,1" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <StackPanel>
+                <TextBlock x:Name="LabelStatus" Text="Status: Aguardando..." Foreground="#333333" FontSize="12" Margin="0,0,0,6"/>
+                <ProgressBar x:Name="ProgressBar" Height="22" Minimum="0" Maximum="100" Value="0"
+                             Background="#E0E0E0" Foreground="#4A9EFF" BorderThickness="1" BorderBrush="#C0C0C0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Log (área de texto estilo CATIA - fundo branco/cinza claro, texto escuro) -->
+        <Border Grid.Row="3" Margin="12,8,12,12" BorderBrush="#C0C0C0" BorderThickness="1" Background="White">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Log" Foreground="#333333" FontWeight="SemiBold" FontSize="12" Margin="8,6,8,4"/>
+                <TextBox x:Name="LogTextBox" Grid.Row="1" IsReadOnly="True" Background="#FAFAFA" Foreground="#333333"
+                         FontFamily="Consolas" FontSize="11" Padding="8" Margin="4,0,4,4" BorderThickness="0"
+                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AcceptsReturn="True"
+                         VerticalContentAlignment="Top"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
